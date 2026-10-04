@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 
-  <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ60YH4M36"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,6 +11,7 @@
 
   gtag('config', 'G-JQ60YH4M36');
 </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Karthik Ajayakumar — Security & Design</title>
@@ -253,6 +254,12 @@
     .blog-modal-title{font-family:'Anorthic',serif;font-size:2rem;line-height:1.1;
       color:var(--pink);margin-bottom:1.2rem;padding-right:2rem}
     .blog-modal-body{font-size:.82rem;line-height:1.8;color:rgba(255,255,255,.75)}
+    .blog-modal-body p{margin-bottom:1rem}
+    .blog-modal-body p.lead{font-style:italic;color:rgba(255,255,255,.5)}
+    .blog-modal-body p.closing{margin-top:1.8rem;padding-top:1.2rem;
+      border-top:1px solid rgba(255,255,255,.1);color:#fff}
+    .blog-modal-body h4{font-weight:700;font-size:.9rem;letter-spacing:.08em;
+      color:var(--pink);margin:1.6rem 0 .5rem}
     .blog-modal-close{position:absolute;top:.9rem;right:.9rem;width:34px;height:34px;border-radius:50%;
       background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.1rem;
       line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
@@ -520,7 +527,24 @@
           <div class="blog-title">The Hidden<br>Referee</div>
           <div class="blog-sub">How Information Security protects the game we love</div>
         </div>
-        <div class="blog-content" hidden>content</div>
+        <div class="blog-content" hidden>
+          <p class="lead">How information security protects the game we love.</p>
+          <p>When we think of the World Cup, we picture skilled players, refs, and the crew behind the scenes making sure the game runs perfectly. But there's another layer working just as hard: the security embedded deep in the technology behind it all. Data is one of the tournament's most valuable assets, and most fans never notice the work that goes into protecting it.</p>
+
+          <h4>Fake Tickets</h4>
+          <p>Ticket fraud is common at events this size. Ahead of the 2026 World Cup, researchers found networks of cloned FIFA ticketing sites built to steal card details, a classic case of phishing: a fake version of something trustworthy, built to steal your information.</p>
+
+          <h4>Stadium Networks</h4>
+          <p>Billions go into building stadiums packed with connected systems: turnstiles, CCTV, lighting, ticket gates. Every connection is a potential target. If attackers disrupt these systems, the result is real inconvenience and real losses. Protecting a stadium today means protecting its network as much as its perimeter fence.</p>
+
+          <h4>Ticketing Apps</h4>
+          <p>At the 2022 Qatar World Cup, two required apps asked for unusually broad access to attendees' phones: location, camera, photos, file access. Several European governments warned citizens beforehand. Security isn't only about hackers breaking in. Sometimes it's about knowing what you're giving away when you tap "Accept."</p>
+
+          <h4>Supply Chain</h4>
+          <p>The World Cup runs on a web of banking, tech, and hardware vendors. Attackers know the big players are well defended, so they target smaller suppliers with weaker security with trusted access into the bigger systems. This is a supply chain attack.</p>
+
+          <p class="closing">None of this is really about football. It's about what happens when people, money, and technology converge in one place, the same pattern behind concerts, elections, hospitals, even farms and power grids. Information security is the quiet work of keeping our systems and data where they belong. When it's working, you never know it's there.</p>
+        </div>
       </div>
     </div>
   </div>
