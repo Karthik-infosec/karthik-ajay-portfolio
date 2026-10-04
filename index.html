@@ -209,6 +209,55 @@
     .blog-title{font-family:'Anorthic',serif;font-size:1.5rem;line-height:1.05;color:#fff;margin-bottom:.4rem}
     .blog-sub{font-size:.68rem;line-height:1.4;color:rgba(255,255,255,.55)}
 
+    /* Hover: image dims to 50%, action icons appear */
+    .blog-thumb{transition:filter .3s ease}
+    .blog-card:hover .blog-thumb,
+    .blog-card:focus-within .blog-thumb{filter:brightness(.5)}
+    .blog-actions{position:absolute;left:0;right:0;top:38%;display:flex;
+      justify-content:center;gap:1.1rem;z-index:3;
+      opacity:0;transform:translateY(8px);pointer-events:none;
+      transition:opacity .3s ease,transform .3s ease}
+    .blog-card:hover .blog-actions,
+    .blog-card:focus-within .blog-actions{opacity:1;transform:none;pointer-events:auto}
+    .blog-act{position:relative;width:46px;height:46px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);
+      color:#fff;cursor:pointer;text-decoration:none;font:inherit;
+      transition:background .25s,border-color .25s,color .25s,transform .2s}
+    .blog-act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+      stroke-linecap:round;stroke-linejoin:round}
+    .blog-act.li svg{fill:currentColor;stroke:none}
+    .blog-act:hover,.blog-act:focus-visible{background:var(--pink);border-color:var(--pink);
+      color:#000;transform:scale(1.1);outline:none}
+    .blog-act::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;
+      transform:translateX(-50%) translateY(4px);white-space:nowrap;
+      font-size:.62rem;letter-spacing:.08em;padding:.3rem .55rem;border-radius:4px;
+      background:#000;border:1px solid rgba(255,0,204,.5);color:#fff;
+      opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+    .blog-act:hover::after,.blog-act:focus-visible::after{opacity:1;transform:translateX(-50%)}
+    @media(hover:none){
+      .blog-thumb{filter:brightness(.5)}
+      .blog-actions{opacity:1;transform:none;pointer-events:auto}
+    }
+
+    /* Reader modal */
+    .blog-modal{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;
+      padding:1.5rem;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);
+      opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+    .blog-modal.open{opacity:1;visibility:visible}
+    .blog-modal-box{position:relative;width:100%;max-width:640px;max-height:80vh;overflow-y:auto;
+      background:#0a0a0a;border:1px solid rgba(255,0,204,.4);border-radius:14px;
+      padding:2.2rem 2rem 2rem;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(255,0,204,.15);
+      transform:translateY(16px) scale(.97);transition:transform .3s ease}
+    .blog-modal.open .blog-modal-box{transform:none}
+    .blog-modal-title{font-family:'Anorthic',serif;font-size:2rem;line-height:1.1;
+      color:var(--pink);margin-bottom:1.2rem;padding-right:2rem}
+    .blog-modal-body{font-size:.82rem;line-height:1.8;color:rgba(255,255,255,.75)}
+    .blog-modal-close{position:absolute;top:.9rem;right:.9rem;width:34px;height:34px;border-radius:50%;
+      background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.1rem;
+      line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+    .blog-modal-close:hover{background:var(--pink);border-color:var(--pink);color:#000}
+
     /* ── CONTACT ── */
     #contact{min-height:70vh}
     #contact .container{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -455,16 +504,36 @@
   <div class="container">
     <h2 class="sec-title fi">Blogs</h2>
     <div class="blog-grid">
-      <a class="blog-card fi d1" href="https://www.linkedin.com/posts/karthik-ajay_informationsecurity-cybersecurity-fifaworldcup-share-7481362324516200449-krpk/?utm_source=share&amp;utm_medium=member_desktop" target="_blank" rel="noopener">
+      <div class="blog-card fi d1" data-title="The Hidden Referee">
         <div class="blog-thumb" style="background-image:url('img/fifa.jpg')"></div>
+        <div class="blog-actions">
+          <button type="button" class="blog-act read-here" data-tip="Read here" aria-label="Read here">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
+          </button>
+          <a class="blog-act li" data-tip="Read in LinkedIn" aria-label="Read in LinkedIn"
+             href="https://www.linkedin.com/posts/karthik-ajay_informationsecurity-cybersecurity-fifaworldcup-share-7481362324516200449-krpk/?utm_source=share&amp;utm_medium=member_desktop"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13v5.82h-4v-5.16c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.25h-4z"/></svg>
+          </a>
+        </div>
         <div class="blog-overlay">
           <div class="blog-title">The Hidden<br>Referee</div>
           <div class="blog-sub">How Information Security protects the game we love</div>
         </div>
-      </a>
+        <div class="blog-content" hidden>content</div>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- Blog reader popup -->
+<div class="blog-modal" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+  <div class="blog-modal-box">
+    <button type="button" class="blog-modal-close" id="blogModalClose" aria-label="Close">&times;</button>
+    <h3 class="blog-modal-title" id="blogModalTitle"></h3>
+    <div class="blog-modal-body" id="blogModalBody"></div>
+  </div>
+</div>
 
 <!-- CONTACT -->
 <section id="contact">
@@ -741,6 +810,30 @@ document.querySelectorAll('.blog-card').forEach(card=>{
     card.style.transform='perspective(700px) rotateX(0) rotateY(0) scale(1)';
   });
 });
+
+/* ════════════════════════════════════════
+   BLOG READER POPUP
+════════════════════════════════════════ */
+const blogModal=document.getElementById('blogModal');
+const blogModalTitle=document.getElementById('blogModalTitle');
+const blogModalBody=document.getElementById('blogModalBody');
+
+function openBlog(card){
+  blogModalTitle.textContent=card.dataset.title||'';
+  blogModalBody.innerHTML=card.querySelector('.blog-content').innerHTML;
+  blogModal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeBlog(){
+  blogModal.classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.blog-card .read-here').forEach(btn=>{
+  btn.addEventListener('click',()=>openBlog(btn.closest('.blog-card')));
+});
+document.getElementById('blogModalClose').addEventListener('click',closeBlog);
+blogModal.addEventListener('click',e=>{if(e.target===blogModal)closeBlog();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBlog();});
 
 /* ════════════════════════════════════════
    BOOT
