@@ -228,8 +228,9 @@
     .blog-act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
       stroke-linecap:round;stroke-linejoin:round}
     .blog-act.li svg{fill:currentColor;stroke:none}
-    .blog-act:hover,.blog-act:focus-visible{background:var(--pink);border-color:var(--pink);
+    .blog-act:not([aria-disabled="true"]):hover,.blog-act:not([aria-disabled="true"]):focus-visible{background:var(--pink);border-color:var(--pink);
       color:#000;transform:scale(1.1);outline:none}
+    .blog-act[aria-disabled="true"]{opacity:.45;cursor:default}
     .blog-act::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;
       transform:translateX(-50%) translateY(4px);white-space:nowrap;
       font-size:.62rem;letter-spacing:.08em;padding:.3rem .55rem;border-radius:4px;
@@ -544,6 +545,47 @@
           <p>The World Cup runs on a web of banking, tech, and hardware vendors. Attackers know the big players are well defended, so they target smaller suppliers with weaker security with trusted access into the bigger systems. This is a supply chain attack.</p>
 
           <p class="closing">None of this is really about football. It's about what happens when people, money, and technology converge in one place, the same pattern behind concerts, elections, hospitals, even farms and power grids. Information security is the quiet work of keeping our systems and data where they belong. When it's working, you never know it's there.</p>
+        </div>
+      </div>
+      <div class="blog-card fi d2" data-title="The Quantum Clock">
+        <div class="blog-thumb" style="background-image:url('Quantum_RSA.png')"></div>
+        <div class="blog-actions">
+          <button type="button" class="blog-act read-here" data-tip="Read here" aria-label="Read The Quantum Clock here">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
+          </button>
+          <!-- Add the LinkedIn href and remove aria-disabled after publication. -->
+          <a class="blog-act li" role="link" tabindex="0" aria-disabled="true"
+             data-tip="LinkedIn coming soon" aria-label="The Quantum Clock on LinkedIn — coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13v5.82h-4v-5.16c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.25h-4z"/></svg>
+          </a>
+        </div>
+        <div class="blog-overlay">
+          <div class="blog-title">The Quantum<br>Clock</div>
+          <div class="blog-sub">Why the internet's locks are being replaced before the key-breaker exists.</div>
+        </div>
+        <div class="blog-content" hidden>
+          <p class="lead">Why the internet's locks are being replaced before the key-breaker exists.</p>
+          <p>Every time you pay online, log into your bank, or open a secure website, a quiet piece of mathematics protects you. For decades, that math has been RSA. Now a new threat is putting a date on its retirement.</p>
+
+          <h4>What is RSA?</h4>
+          <p>RSA is a public-key system that secures key exchange and digital signatures across the internet. Its strength rests on one idea: multiplying two huge prime numbers is easy, but splitting the result back into those primes is practically impossible for a normal computer. With 2048-bit keys, that would take longer than the age of the universe.</p>
+
+          <h4>Why will it fail?</h4>
+          <p>In 1994, Peter Shor showed that a powerful enough quantum computer could factor these numbers efficiently. The only question was how powerful. In 2019 the estimate was about 20 million qubits. In 2025, Google brought it under a million. In October 2026, Alice &amp; Bob estimated that about 23,000 specialised qubits could break RSA-2048 in roughly three days. This is a research estimate, not a working machine. But the number keeps falling.</p>
+
+          <h4>Why not AES and SHA?</h4>
+          <p>They work differently. AES and SHA are symmetric and hashing algorithms with no hidden mathematical structure for Shor's algorithm to exploit. Quantum computers only get a modest speedup (Grover's algorithm), which can be countered by using AES-256 and longer hashes like SHA-384.</p>
+
+          <h4>What is PQC?</h4>
+          <p>Post-Quantum Cryptography is a new family of algorithms that run on today's computers but rely on problems quantum machines are not known to solve, such as lattice problems. NIST has already standardised the first ones: ML-KEM (FIPS 203) for key exchange, and ML-DSA and SLH-DSA (FIPS 204, 205) for signatures.</p>
+
+          <h4>Why the urgency?</h4>
+          <p>Attackers can record encrypted data today and decrypt it once quantum computers arrive. This is called "harvest now, decrypt later." Anything that must stay secret for 10 to 20 years, like health records, government data, and financial history, is already exposed.</p>
+
+          <h4>By when?</h4>
+          <p>NIST's final transition plan (IR 8547, October 2026) deprecates RSA and elliptic-curve cryptography after 2030 and disallows them after 2035. Past cryptographic migrations took 10 to 20 years, so 2030 is the realistic planning date.</p>
+
+          <p class="closing">None of this is about a machine that exists today. It's about the time it takes to change the locks on every system we rely on. The work starts with a simple question: where do we use RSA? Cryptography only gets noticed when it fails, so the goal is that nobody ever has to.</p>
         </div>
       </div>
     </div>
