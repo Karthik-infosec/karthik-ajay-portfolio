@@ -553,39 +553,38 @@
           <button type="button" class="blog-act read-here" data-tip="Read here" aria-label="Read The Quantum Clock here">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
           </button>
-          <!-- Add the LinkedIn href and remove aria-disabled after publication. -->
-          <a class="blog-act li" role="link" tabindex="0" aria-disabled="true"
-             data-tip="LinkedIn coming soon" aria-label="The Quantum Clock on LinkedIn — coming soon">
+          <a class="blog-act li" data-tip="Read in LinkedIn" aria-label="Read The Quantum Clock on LinkedIn"
+             href="https://lnkd.in/p/gkFbd4Mz" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13v5.82h-4v-5.16c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.25h-4z"/></svg>
           </a>
         </div>
         <div class="blog-overlay">
           <div class="blog-title">The Quantum<br>Clock</div>
-          <div class="blog-sub">Why the internet's locks are being replaced before the key-breaker exists.</div>
+          <div class="blog-sub">RSA-2048, the lock on your bank login, may not last the decade.</div>
         </div>
         <div class="blog-content" hidden>
-          <p class="lead">Why the internet's locks are being replaced before the key-breaker exists.</p>
-          <p>Every time you pay online, log into your bank, or open a secure website, a quiet piece of mathematics protects you. For decades, that math has been RSA. Now a new threat is putting a date on its retirement.</p>
+          <p class="lead">RSA-2048, the lock on your bank login, may not last the decade.</p>
+          <p>Every time you pay online or log into your bank, RSA quietly protects you. A new threat is putting a date on its retirement.</p>
 
-          <h4>What is RSA?</h4>
-          <p>RSA is a public-key system that secures key exchange and digital signatures across the internet. Its strength rests on one idea: multiplying two huge prime numbers is easy, but splitting the result back into those primes is practically impossible for a normal computer. With 2048-bit keys, that would take longer than the age of the universe.</p>
-
-          <h4>Why will it fail?</h4>
-          <p>In 1994, Peter Shor showed that a powerful enough quantum computer could factor these numbers efficiently. The only question was how powerful. In 2019 the estimate was about 20 million qubits. In 2025, Google brought it under a million. In October 2026, Alice &amp; Bob estimated that about 23,000 specialised qubits could break RSA-2048 in roughly three days. This is a research estimate, not a working machine. But the number keeps falling.</p>
+          <h4>Why RSA will fail</h4>
+          <p>RSA secures key exchange and digital signatures across the internet. Its strength rests on one idea: multiplying two huge prime numbers is easy, but splitting the result back is practically impossible for normal computers.</p>
+          <p>In 1994, Peter Shor showed a powerful quantum computer could do it efficiently. The estimate for breaking RSA-2048 fell from 20 million qubits in 2019 to under 1 million in 2025. In October 2026, French company Alice &amp; Bob estimated about 23,000 specialised qubits could do it in roughly three days. That's a research estimate, <strong>not a working machine</strong>, but the number keeps falling.</p>
 
           <h4>Why not AES and SHA?</h4>
-          <p>They work differently. AES and SHA are symmetric and hashing algorithms with no hidden mathematical structure for Shor's algorithm to exploit. Quantum computers only get a modest speedup (Grover's algorithm), which can be countered by using AES-256 and longer hashes like SHA-384.</p>
+          <p>They have no hidden mathematical structure for Shor's algorithm to exploit. Quantum computers get only a modest speedup (Grover's algorithm), countered with <strong>AES-256</strong> and longer hashes like <strong>SHA-384</strong>.</p>
 
-          <h4>What is PQC?</h4>
-          <p>Post-Quantum Cryptography is a new family of algorithms that run on today's computers but rely on problems quantum machines are not known to solve, such as lattice problems. NIST has already standardised the first ones: ML-KEM (FIPS 203) for key exchange, and ML-DSA and SLH-DSA (FIPS 204, 205) for signatures.</p>
+          <h4>What is PQC, and by when?</h4>
+          <p>Post-Quantum Cryptography runs on today's computers but relies on problems quantum machines can't solve efficiently, such as lattices. The urgency is "<strong>harvest now, decrypt later</strong>": attackers can record encrypted data today and unlock it later.</p>
+          <p>NIST's final plan (IR 8547) deprecates RSA and elliptic-curve cryptography <strong>after 2030</strong> and disallows them <strong>after 2035</strong>. Past migrations took 10 to 20 years, so <strong>2030</strong> is the real planning date.</p>
 
-          <h4>Why the urgency?</h4>
-          <p>Attackers can record encrypted data today and decrypt it once quantum computers arrive. This is called "harvest now, decrypt later." Anything that must stay secret for 10 to 20 years, like health records, government data, and financial history, is already exposed.</p>
+          <h4>What organizations are moving to</h4>
+          <p><strong>ML-KEM</strong> (FIPS 203) for key exchange, and <strong>ML-DSA</strong> and <strong>SLH-DSA</strong> (FIPS 204, 205) for signatures. Many start with hybrid setups that combine classical and PQC algorithms.</p>
 
-          <h4>By when?</h4>
-          <p>NIST's final transition plan (IR 8547, October 2026) deprecates RSA and elliptic-curve cryptography after 2030 and disallows them after 2035. Past cryptographic migrations took 10 to 20 years, so 2030 is the realistic planning date.</p>
+          <h4>What this means for security teams</h4>
+          <p>It starts with knowing where RSA and ECC live: TLS, VPNs, certificates, code signing, HSMs and applications. Data that must stay secret for a decade or more comes first. Systems should be built so algorithms can be swapped without a rebuild, which is called <strong>crypto-agility</strong>.</p>
+          <p>Vendors matter too. Asking suppliers for their PQC roadmap is now a supply chain question. And testing is essential, since PQC keys and signatures are larger and can strain performance, certificates and older devices.</p>
 
-          <p class="closing">None of this is about a machine that exists today. It's about the time it takes to change the locks on every system we rely on. The work starts with a simple question: where do we use RSA? Cryptography only gets noticed when it fails, so the goal is that nobody ever has to.</p>
+          <p class="closing">Quantum risk isn't about a machine that exists today. It's about how long it takes to change the locks on everything we rely on.</p>
         </div>
       </div>
     </div>
